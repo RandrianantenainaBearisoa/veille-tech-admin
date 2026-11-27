@@ -42,7 +42,7 @@ export default defineRouter((/* { store, ssrContext } */) => {
 
   Router.beforeEach(async (to) => {
     try {
-      // const { data } = await supabase.auth.getSession();
+      const { data } = await supabase.auth.getSession();
       // const isAuthenticated = Boolean(data.session);
       // console.log('auth data: ', data);
       // console.log('isAuthenticated: ', isAuthenticated);
