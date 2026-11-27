@@ -35,11 +35,6 @@ export default defineRouter((/* { store, ssrContext } */) => {
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE),
   });
 
-  // enable HMR for it
-  if (import.meta.hot) {
-    handleHotUpdate(Router);
-  }
-
   Router.beforeEach(async (to) => {
     try {
       const { data } = await supabase.auth.getSession();
@@ -59,6 +54,11 @@ export default defineRouter((/* { store, ssrContext } */) => {
       return to.meta.requiresAuth ? { path: '/login' } : true;
     }
   });
+
+  // enable HMR for it
+  if (import.meta.hot) {
+    handleHotUpdate(Router);
+  }
 
   return Router;
 });
