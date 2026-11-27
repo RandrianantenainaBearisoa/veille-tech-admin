@@ -5,7 +5,7 @@ import { LoginPage } from '@/pages';
 const routes: RouteRecordRaw[] = [
   {
     path: '/login',
-    component: () => LoginPage,
+    component: LoginPage,
   },
   {
     path: '/',

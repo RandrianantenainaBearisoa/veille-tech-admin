@@ -42,7 +42,7 @@ export default defineRouter((/* { store, ssrContext } */) => {
       console.log('auth data: ', data);
       console.log('isAuthenticated: ', isAuthenticated);
       if (to.meta.requiresAuth && !isAuthenticated) {
-        return { path: '/login' };
+        return { path: '/login', query: { redirect: to.fullPath } };
       }
 
       if (to.path === '/login' && isAuthenticated) {
