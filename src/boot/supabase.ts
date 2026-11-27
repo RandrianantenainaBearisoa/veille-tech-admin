@@ -7,9 +7,6 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/static/constants';
 const supabaseUrl = String(SUPABASE_URL ?? '');
 const supabaseAnonKey = String(SUPABASE_ANON_KEY ?? '');
 
-console.log(supabaseUrl);
-console.log(supabaseAnonKey);
-
 export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     persistSession: true,
