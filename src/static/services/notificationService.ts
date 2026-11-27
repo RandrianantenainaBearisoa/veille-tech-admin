@@ -15,7 +15,7 @@ export async function initNotifications() {
       }
 
       if (permStatus.receive !== 'granted') {
-        console.warn('Permission Push refusée sur mobile.');
+        console.warn('Permission Push denied on mobile.');
         return;
       }
 
