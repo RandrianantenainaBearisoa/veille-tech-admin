@@ -42,19 +42,20 @@ export default defineRouter((/* { store, ssrContext } */) => {
 
   Router.beforeEach(async (to) => {
     try {
-      const { data } = await supabase.auth.getSession();
-      const isAuthenticated = Boolean(data.session);
-      console.log('auth data: ', data);
-      console.log('isAuthenticated: ', isAuthenticated);
-      if (to.meta.requiresAuth && !isAuthenticated) {
-        return { path: '/login' };
-      }
+      // const { data } = await supabase.auth.getSession();
+      // const isAuthenticated = Boolean(data.session);
+      // console.log('auth data: ', data);
+      // console.log('isAuthenticated: ', isAuthenticated);
+      // if (to.meta.requiresAuth && !isAuthenticated) {
+      //   return { path: '/login' };
+      // }
+      return { path: '/login' };
 
-      if (to.path === '/login' && isAuthenticated) {
-        return { path: '/' };
-      }
+      // if (to.path === '/login' && isAuthenticated) {
+      //   return { path: '/' };
+      // }
 
-      return true;
+      // return true;
     } catch {
       return to.meta.requiresAuth ? { path: '/login' } : true;
     }
