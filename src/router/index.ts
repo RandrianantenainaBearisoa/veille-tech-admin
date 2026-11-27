@@ -46,16 +46,15 @@ export default defineRouter((/* { store, ssrContext } */) => {
       const isAuthenticated = Boolean(data.session);
       console.log('auth data: ', data);
       console.log('isAuthenticated: ', isAuthenticated);
-      // if (to.meta.requiresAuth && !isAuthenticated) {
-      //   return { path: '/login' };
-      // }
+      if (to.meta.requiresAuth && !isAuthenticated) {
+        return { path: '/login' };
+      }
 
-      // if (to.path === '/login' && isAuthenticated) {
-      //   return { path: '/' };
-      // }
-      return { path: '/login' };
+      if (to.path === '/login' && isAuthenticated) {
+        return { path: '/' };
+      }
 
-      // return true;
+      return true;
     } catch {
       return to.meta.requiresAuth ? { path: '/login' } : true;
     }
