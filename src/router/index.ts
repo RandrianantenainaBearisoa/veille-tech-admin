@@ -7,6 +7,7 @@ import {
   createWebHistory,
 } from 'vue-router';
 import routes from './routes';
+import { supabase } from '@/boot/supabase';
 
 /*
  * If not building with SSR mode, you can
@@ -38,6 +39,21 @@ export default defineRouter((/* { store, ssrContext } */) => {
   if (import.meta.hot) {
     handleHotUpdate(Router);
   }
+
+  Router.beforeEach(async (to) => {
+    const { data } = await supabase.auth.getSession();
+    const isAuthenticated = Boolean(data.session);
+
+    if (to.meta.requiresAuth && !isAuthenticated) {
+      return { path: '/login' };
+    }
+
+    if (to.path === '/login' && isAuthenticated) {
+      return { path: '/' };
+    }
+
+    return true;
+  });
 
   return Router;
 });
