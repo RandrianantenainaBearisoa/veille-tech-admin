@@ -1,6 +1,7 @@
 import type { Session, User } from '@supabase/supabase-js';
 // import { supabase } from 'src/boot/supabase';
 import { supabase } from '@/boot/supabase';
+import { initNotifications } from '@/static/services/notificationService';
 
 export async function signInWithEmail(email: string, password: string): Promise<Session> {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -15,7 +16,7 @@ export async function signInWithEmail(email: string, password: string): Promise<
   if (!data.session) {
     throw new Error('No session return after connexion.');
   }
-
+  void initNotifications();
   return data.session;
 }
 
