@@ -42,7 +42,6 @@ import { useConfirm } from '@/components/dialog/confirm';
 const confirm = useConfirm();
 
 const PostListStore = usePostListStore();
-
 const edition_list = PostListStore.editions;
 
 const get_string_simple_date = (date: Date) => {
