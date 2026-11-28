@@ -35,7 +35,7 @@ export async function initNotifications() {
 
       await PushNotifications.addListener('pushNotificationReceived', (notification) => {
         if (notification.title && notification.body) {
-          const text = `${notification.title}\n${notification.body}`;
+          const text = `${notification.body}`;
           showNotifInfo(text);
         }
       });
@@ -65,8 +65,8 @@ export async function initNotifications() {
       console.log('TOKEN FCM WEB :', token);
 
       onMessage(messaging, (payload) => {
-        const { title, body } = payload.notification ?? {};
-        const text = `${title}\n${body}`;
+        const { body } = payload.notification ?? {};
+        const text = `${body}`;
         showNotifInfo(text);
       });
     } catch (err) {
