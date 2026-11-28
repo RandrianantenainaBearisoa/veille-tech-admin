@@ -40,7 +40,9 @@ export async function initNotifications() {
         }
       });
 
-      await PushNotifications.addListener('pushNotificationActionPerformed', (action) => {});
+      await PushNotifications.addListener('pushNotificationActionPerformed', (
+        // action
+      ) => {});
 
       await PushNotifications.register();
     } catch (err) {
