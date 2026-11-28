@@ -2,6 +2,11 @@ import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { getToken, onMessage } from 'firebase/messaging';
 import { getWebMessaging } from './firebase';
+import {
+  showNotifInfo,
+  showNotifWarning,
+  showNotifError,
+} from '@/components/notification/notification';
 
 export async function initNotifications() {
   if (Capacitor.isNativePlatform()) {
@@ -15,29 +20,32 @@ export async function initNotifications() {
       }
 
       if (permStatus.receive !== 'granted') {
-        console.warn('Permission Push denied on mobile.');
+        showNotifWarning('Cet appareil ne recevra pas de notification.');
         return;
       }
 
       await PushNotifications.addListener('registration', (token) => {
-        console.log('✅ TOKEN FCM ANDROID :', token.value);
+        console.log('TOKEN FCM ANDROID :', token.value);
       });
 
       await PushNotifications.addListener('registrationError', (err) => {
-        console.error('❌ Erreur registration Android :', err.error);
+        showNotifError("Erreur durant l'enregistrement de cet appareil.");
+        console.error('Erreur registration Android :', err.error);
       });
 
       await PushNotifications.addListener('pushNotificationReceived', (notification) => {
-        console.log('📩 NOTIF REÇUE (App ouverte) :', notification);
+        if (notification.title && notification.body) {
+          const text = `${notification.title}\n${notification.body}`;
+          showNotifInfo(text);
+        }
       });
 
-      await PushNotifications.addListener('pushNotificationActionPerformed', (action) => {
-        console.log('👆 CLIC SUR NOTIF :', action.notification);
-      });
+      await PushNotifications.addListener('pushNotificationActionPerformed', (action) => {});
 
       await PushNotifications.register();
     } catch (err) {
-      console.error('❌ Erreur globale Push Android :', err);
+      showNotifError('Erreur globale Push Android.');
+      console.error('Erreur globale Push Android :', err);
     }
   } else {
     // ==========================================
@@ -52,13 +60,16 @@ export async function initNotifications() {
       const token = await getToken(messaging, {
         vapidKey: import.meta.env.QCLI_FIREBASE_VAPID_KEY,
       });
-      console.log('✅ TOKEN FCM WEB :', token);
+      console.log('TOKEN FCM WEB :', token);
 
       onMessage(messaging, (payload) => {
-        console.log('📩 MESSAGE WEB REÇU :', payload);
+        const { title, body } = payload.notification ?? {};
+        const text = `${title}\n${body}`;
+        showNotifInfo(text);
       });
     } catch (err) {
-      console.error('❌ Erreur Push Web :', err);
+      showNotifError("Erreur durant l'enregistrement de cet appareil.");
+      console.error('Erreur Push Web :', err);
     }
   }
 }
