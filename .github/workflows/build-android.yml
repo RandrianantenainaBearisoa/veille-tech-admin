@@ -47,7 +47,7 @@ jobs:
           QCLI_FIREBASE_APPID: ${{ secrets.QCLI_FIREBASE_APPID }}
           QCLI_FIREBASE_VAPID_KEY: ${{ secrets.QCLI_FIREBASE_VAPID_KEY }}
           QCLI_SUPABASE_URL: ${{ secrets.QCLI_SUPABASE_URL }}
-          QCLI_SUPABASE_ANON_KEY: ${{ secrets.QCLI_SUPABASE_ANON_KEY }}
+          QCLI_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.QCLI_SUPABASE_PUBLISHABLE_KEY }}
         run: npx quasar build -m capacitor -T android --skip-pkg
 
       - name: 7. Générer l'APK Debug

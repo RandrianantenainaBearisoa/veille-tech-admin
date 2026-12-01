@@ -1,13 +1,14 @@
-// src/boot/supabase.ts
-// import { boot } from 'quasar/wrappers';
 import { defineBoot } from '#q-app';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/static/constants';
+import {
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY,
+} from '@/static/constants';
 
 const supabaseUrl = String(SUPABASE_URL ?? '');
-const supabaseAnonKey = String(SUPABASE_ANON_KEY ?? '');
+const supabasePublishableKey = String(SUPABASE_PUBLISHABLE_KEY ?? '');
 
-export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
+export const supabase: SupabaseClient = createClient(supabaseUrl, supabasePublishableKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
