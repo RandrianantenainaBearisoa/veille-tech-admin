@@ -39,8 +39,6 @@ export default defineRouter((/* { store, ssrContext } */) => {
     try {
       const { data } = await supabase.auth.getSession();
       const isAuthenticated = Boolean(data.session);
-      console.log('auth data: ', data);
-      console.log('isAuthenticated: ', isAuthenticated);
       if (to.meta.requiresAuth && !isAuthenticated) {
         return { path: '/login', query: { redirect: to.fullPath } };
       }

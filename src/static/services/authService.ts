@@ -1,5 +1,4 @@
 import type { Session, User } from '@supabase/supabase-js';
-// import { supabase } from 'src/boot/supabase';
 import { supabase } from '@/boot/supabase';
 import { initNotifications } from '@/static/services/notificationService';
 
