@@ -7,6 +7,7 @@ import {
   showNotifWarning,
   showNotifError,
 } from '@/components/notification/notification';
+import { device_register } from './deviceRegister';
 
 export async function initNotifications() {
   if (Capacitor.isNativePlatform()) {
@@ -15,34 +16,39 @@ export async function initNotifications() {
     // ==========================================
     try {
       let permStatus = await PushNotifications.checkPermissions();
-      if (permStatus.receive === 'prompt') {
-        permStatus = await PushNotifications.requestPermissions();
-      }
 
       if (permStatus.receive !== 'granted') {
-        showNotifWarning('Cet appareil ne recevra pas de notification.');
-        return;
-      }
-
-      await PushNotifications.addListener('registration', (token) => {
-        console.log('TOKEN FCM ANDROID :', token.value);
-      });
-
-      await PushNotifications.addListener('registrationError', (err) => {
-        showNotifError("Erreur durant l'enregistrement de cet appareil.");
-        console.error('Erreur registration Android :', err.error);
-      });
-
-      await PushNotifications.addListener('pushNotificationReceived', (notification) => {
-        if (notification.title && notification.body) {
-          const text = `${notification.body}`;
-          showNotifInfo(text);
+        if (permStatus.receive === 'prompt') {
+          permStatus = await PushNotifications.requestPermissions();
         }
-      });
 
-      await PushNotifications.addListener('pushNotificationActionPerformed', (
-        // action
-      ) => {});
+        if (permStatus.receive !== 'granted') {
+          showNotifWarning('Cet appareil ne recevra pas de notification.');
+          return;
+        }
+
+        await PushNotifications.removeAllListeners(); // avoid doublons
+
+        await PushNotifications.addListener('registration', (token) => {
+          void device_register(token.value);
+        });
+
+        await PushNotifications.addListener('registrationError', (err) => {
+          showNotifError("Erreur durant l'enregistrement de cet appareil.");
+          console.error('Erreur registration Android :', err.error);
+        });
+
+        await PushNotifications.addListener('pushNotificationReceived', (notification) => {
+          if (notification.title && notification.body) {
+            const text = `${notification.body}`;
+            showNotifInfo(text);
+          }
+        });
+
+        await PushNotifications.addListener('pushNotificationActionPerformed', (
+          // action
+        ) => {});
+      }
 
       await PushNotifications.register();
     } catch (err) {

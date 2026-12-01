@@ -6,9 +6,21 @@ interface Post {
 }
 
 interface Publication {
-  // Equivalent of Publication in veille-tech-agent
   date: Date; // Publication.created_at
   posts: Post[];
 }
 
-export type { Post, Publication };
+interface AdminDevice {
+  identifier: string;
+  name: string;
+  model: string;
+  os: string;
+  os_version: string;
+  android_sdk_version: string;
+  platform: string;
+  manufacturer: string;
+  isVirtual: boolean;
+  fcm_token: string;
+}
+
+export type { AdminDevice, Post, Publication };
