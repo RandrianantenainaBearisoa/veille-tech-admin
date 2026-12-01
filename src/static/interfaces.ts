@@ -5,10 +5,10 @@ interface Post {
   status: boolean | null;
 }
 
-interface Edition {
+interface Publication {
   // Equivalent of Publication in veille-tech-agent
   date: Date; // Publication.created_at
   posts: Post[];
 }
 
-export type { Post, Edition };
+export type { Post, Publication };

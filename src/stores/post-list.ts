@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia';
-import type { Edition } from '@/static/interfaces';
+import type { Publication } from '@/static/interfaces';
 import { ref } from 'vue';
 
 export const usePostListStore = defineStore('post-to-valid', {
   state: () => ({
-    editions: ref<Edition[]>([
+    editions: ref<Publication[]>([
       {
         date: new Date(2025, 0, 15),
         posts: [
