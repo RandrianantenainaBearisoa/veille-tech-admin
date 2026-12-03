@@ -45,7 +45,7 @@ async function update_fcm_token(device_identifier: string, fcm_token: string) {
     .eq('identifier', device_identifier);
 
   if (error) {
-    console.error('Error SELECT :', error.message, error.code, error.details);
+    console.error('Error when trying to update the FCM of the stored device :', error.message, error.code, error.details);
   }
 }
 
@@ -54,7 +54,7 @@ async function store_device_with_fcm(admin_device: AdminDevice) {
   const { error } = await supabase.from('admindevice').insert(admin_device);
 
   if (error) {
-    console.error('Error SELECT :', error.message, error.code, error.details);
+    console.error('Error when trying to store device with FCM :', error.message, error.code, error.details);
   }
 }
 

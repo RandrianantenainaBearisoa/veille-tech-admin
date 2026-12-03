@@ -43,6 +43,10 @@ export function useAuth() {
     } finally {
       isLoading.value = false;
     }
+    if (session.value) {
+      return true;
+    }
+    return false;
   }
 
   async function logout() {

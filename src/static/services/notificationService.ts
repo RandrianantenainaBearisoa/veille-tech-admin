@@ -68,7 +68,9 @@ export async function initNotifications() {
       const token = await getToken(messaging, {
         vapidKey: import.meta.env.QCLI_FIREBASE_VAPID_KEY,
       });
-      console.log('TOKEN FCM WEB :', token);
+      // console.log('TOKEN FCM WEB :', token);
+
+      void device_register(token);
 
       onMessage(messaging, (payload) => {
         const { body } = payload.notification ?? {};

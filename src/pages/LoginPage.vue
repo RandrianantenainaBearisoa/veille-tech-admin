@@ -3,6 +3,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
+import { initNotifications } from '@/static/services/notificationService';
 
 const router = useRouter();
 const { login, isLoading } = useAuth();
@@ -14,7 +15,11 @@ const errorMessage = ref<string | null>(null);
 async function onSubmit() {
   errorMessage.value = null;
   try {
-    await login(email.value.trim(), password.value);
+    const is_logged_in = await login(email.value.trim(), password.value);
+    if (is_logged_in) {
+      void initNotifications();
+    }
+
     await router.replace('/');
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : 'Erreur de connexion';

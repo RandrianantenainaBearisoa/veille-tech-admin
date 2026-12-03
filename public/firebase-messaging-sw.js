@@ -23,7 +23,7 @@ const messaging = firebase.messaging();
 
 // Gestion des notifications reçues quand l'app est en arrière-plan / fermée
 messaging.onBackgroundMessage((payload) => {
-  console.log('[firebase-messaging-sw.js] Message reçu en arrière-plan : ', payload);
+  // console.log('[firebase-messaging-sw.js] Message reçu en arrière-plan : ', payload);
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     body: payload.notification.body,
