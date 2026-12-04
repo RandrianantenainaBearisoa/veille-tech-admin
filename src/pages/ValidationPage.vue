@@ -42,7 +42,7 @@ import { useConfirm } from '@/components/dialog/confirm';
 const confirm = useConfirm();
 
 const PostListStore = usePostListStore();
-const edition_list = PostListStore.editions;
+const edition_list = PostListStore.publications;
 
 const get_string_simple_date = (date: Date) => {
   const month_fr: string[] = [
@@ -64,7 +64,7 @@ const get_string_simple_date = (date: Date) => {
 };
 
 const can_be_published = (edition_index: number) => {
-  const post_list = PostListStore.editions[edition_index]?.posts;
+  const post_list = PostListStore.publications[edition_index]?.posts;
   if (post_list !== undefined) {
     for (const post of post_list) {
       if (post.status === null) {

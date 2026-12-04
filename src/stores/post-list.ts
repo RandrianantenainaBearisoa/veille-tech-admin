@@ -4,7 +4,7 @@ import { ref } from 'vue';
 
 export const usePostListStore = defineStore('post-to-valid', {
   state: () => ({
-    editions: ref<Publication[]>([
+    publications: ref<Publication[]>([
       {
         date: new Date(2025, 0, 15),
         posts: [
@@ -108,19 +108,19 @@ export const usePostListStore = defineStore('post-to-valid', {
   }),
 
   getters: {
-    get_list: (state) => state.editions,
+    get_list: (state) => state.publications,
     // is_list_validated: () comment on fait pour les lots oubliés ???
   },
 
   actions: {
     validate(edition_index: number, post_index: number) {
-      if (this.editions[edition_index]?.posts[post_index] !== undefined) {
-        this.editions[edition_index].posts[post_index].status = true;
+      if (this.publications[edition_index]?.posts[post_index] !== undefined) {
+        this.publications[edition_index].posts[post_index].status = true;
       }
     },
     reject(edition_index: number, post_index: number) {
-      if (this.editions[edition_index]?.posts[post_index] !== undefined) {
-        this.editions[edition_index].posts[post_index].status = false;
+      if (this.publications[edition_index]?.posts[post_index] !== undefined) {
+        this.publications[edition_index].posts[post_index].status = false;
       }
     },
   },
