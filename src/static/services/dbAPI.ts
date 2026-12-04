@@ -1,0 +1,59 @@
+import { supabase } from '@/boot/supabase';
+import type { Post, Publication } from '../interfaces';
+
+const fetch_pending_publications_data = async () => {
+  const { data, error } = await supabase
+    .from('publication')
+    .select('created_at, id')
+    .is('status', null);
+  if (error) {
+    console.error(error);
+    throw new Error(error.message);
+  } else {
+    return data;
+  }
+};
+
+const fetch_related_post = async (publication_id: number) => {
+  const post_list: Post[] = [];
+  const { data, error } = await supabase
+    .from('post')
+    .select('id, title, subtitle, content, status')
+    .eq('publication_id', publication_id);
+  if (error) {
+    console.error(error);
+    throw new Error(error.message);
+  } else {
+    for (const item of data) {
+      post_list.push({
+        id: item.id,
+        title: item.title,
+        subtitle: item.subtitle,
+        content: item.content,
+        status: item.status,
+      });
+    }
+    return post_list;
+  }
+};
+
+const get_pending_publications = async () => {
+  const publication_data = await fetch_pending_publications_data();
+  const publication_list: Publication[] = [];
+  if (publication_data) {
+    for (const pub of publication_data) {
+      const post_list = await fetch_related_post(Number(pub.id));
+      if (post_list) {
+        publication_list.push({
+          date: new Date(pub.created_at),
+          posts: post_list,
+        });
+      }
+    }
+    return publication_list;
+  } else {
+    return [];
+  }
+};
+
+export { get_pending_publications };
