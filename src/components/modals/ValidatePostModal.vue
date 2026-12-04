@@ -20,6 +20,14 @@
 
         <q-separator />
 
+        <q-card-section>
+          <Suspense>
+            <ImageDisplay :file_path="PostValidationModalStore.current_post?.visual_name ?? ''" />
+          </Suspense>
+        </q-card-section>
+
+        <q-separator />
+
         <q-card-actions align="between">
           <q-btn
             color="green"
@@ -38,6 +46,7 @@
 <script setup lang="ts">
 import { usePostValidationModalStore } from '@/stores/post-modal';
 import { usePostListStore } from '@/stores/post-list';
+import { ImageDisplay } from '..';
 
 const PostValidationModalStore = usePostValidationModalStore();
 const PostListStore = usePostListStore();

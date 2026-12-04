@@ -1,6 +1,8 @@
 import { supabase } from '@/boot/supabase';
 import type { Post, Publication } from '../interfaces';
 
+const BUCKET = 'visuels';
+
 const fetch_pending_publications_data = async () => {
   const { data, error } = await supabase
     .from('publication')
@@ -18,7 +20,7 @@ const fetch_related_post = async (publication_id: number) => {
   const post_list: Post[] = [];
   const { data, error } = await supabase
     .from('post')
-    .select('id, title, subtitle, content, status')
+    .select('id, title, subtitle, content, visual_name, status')
     .eq('publication_id', publication_id);
   if (error) {
     console.error(error);
@@ -30,6 +32,7 @@ const fetch_related_post = async (publication_id: number) => {
         title: item.title,
         subtitle: item.subtitle,
         content: item.content,
+        visual_name: item.visual_name,
         status: item.status,
       });
     }
@@ -56,4 +59,15 @@ const get_pending_publications = async () => {
   }
 };
 
-export { get_pending_publications };
+const get_visual_signed_url = async (file_path: string) => {
+  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(file_path, 120);
+
+  if (error || !data?.signedUrl) {
+    console.error(error);
+    throw new Error("Impossible de charger l'image");
+  }
+
+  return data.signedUrl;
+};
+
+export { get_pending_publications, get_visual_signed_url };

@@ -3,6 +3,7 @@ interface Post {
   title: string;
   subtitle: string;
   content: string;
+  visual_name: string;
   status: boolean | null;
 }
 
