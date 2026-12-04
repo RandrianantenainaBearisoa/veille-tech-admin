@@ -32,6 +32,7 @@ async function check_if_device_is_in_db(device_identifier: string) {
 
   if (error) {
     console.error('Error SELECT :', error.message, error.code, error.details);
+    throw new Error(error.message);
   } else {
     return data.length == 1;
   }
@@ -45,7 +46,13 @@ async function update_fcm_token(device_identifier: string, fcm_token: string) {
     .eq('identifier', device_identifier);
 
   if (error) {
-    console.error('Error when trying to update the FCM of the stored device :', error.message, error.code, error.details);
+    console.error(
+      'Error when trying to update the FCM of the stored device :',
+      error.message,
+      error.code,
+      error.details,
+    );
+    throw new Error(error.message);
   }
 }
 
@@ -54,7 +61,13 @@ async function store_device_with_fcm(admin_device: AdminDevice) {
   const { error } = await supabase.from('admindevice').insert(admin_device);
 
   if (error) {
-    console.error('Error when trying to store device with FCM :', error.message, error.code, error.details);
+    console.error(
+      'Error when trying to store device with FCM :',
+      error.message,
+      error.code,
+      error.details,
+    );
+    throw new Error(error.message);
   }
 }
 
@@ -69,6 +82,7 @@ async function device_register(fcm_token: string) {
     }
   } catch (error) {
     console.error('Error When trying to register the device:', error);
+    throw new Error("Erreur pendant l'enregistrement de l'appareil.", { cause: error });
   }
 }
 
