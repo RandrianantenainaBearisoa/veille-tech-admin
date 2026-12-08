@@ -70,4 +70,12 @@ const get_visual_signed_url = async (file_path: string) => {
   return data.signedUrl;
 };
 
-export { get_pending_publications, get_visual_signed_url };
+const verdict_on_post = async (post_id: number, verdict: boolean) => {
+  const { error } = await supabase.from('post').update({ status: verdict }).eq('id', post_id);
+  if (error) {
+    console.error(error);
+    throw new Error('Erreur lors de la mise à jour du Post');
+  }
+};
+
+export { get_pending_publications, get_visual_signed_url, verdict_on_post };

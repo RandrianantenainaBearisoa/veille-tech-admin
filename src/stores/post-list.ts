@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import type { Publication } from '@/static/interfaces';
 import { ref } from 'vue';
-import { get_pending_publications } from '@/static/services/dbAPI';
+import { get_pending_publications, verdict_on_post } from '@/static/services/dbAPI';
 import { Loading } from 'quasar';
 import { showNotifError } from '@/components/notification/notification';
 
@@ -23,19 +23,37 @@ export const usePostListStore = defineStore('post-to-valid', {
       } catch (error) {
         showNotifError('Erreur Pendant le chargement des données');
         console.error('this is an error:', error);
-        this.publications = []
+        this.publications = [];
       } finally {
         Loading.hide();
       }
     },
-    validate(edition_index: number, post_index: number) {
+    async validate(edition_index: number, post_index: number) {
       if (this.publications[edition_index]?.posts[post_index] !== undefined) {
-        this.publications[edition_index].posts[post_index].status = true;
+        try {
+          Loading.show();
+          await verdict_on_post(this.publications[edition_index]?.posts[post_index].id, true);
+          await this.fetch_publications();
+        } catch (error) {
+          showNotifError(String(error));
+          console.error('this is an error:', error);
+        } finally {
+          Loading.hide();
+        }
       }
     },
-    reject(edition_index: number, post_index: number) {
+    async reject(edition_index: number, post_index: number) {
       if (this.publications[edition_index]?.posts[post_index] !== undefined) {
-        this.publications[edition_index].posts[post_index].status = false;
+        try {
+          Loading.show();
+          await verdict_on_post(this.publications[edition_index]?.posts[post_index].id, false);
+          await this.fetch_publications();
+        } catch (error) {
+          showNotifError(String(error));
+          console.error('this is an error:', error);
+        } finally {
+          Loading.hide();
+        }
       }
     },
   },
