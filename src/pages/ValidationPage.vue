@@ -13,18 +13,18 @@
     <template v-if="PostListStore.publications.length > 0">
       <q-card
         class="my-card"
-        v-for="(edition, i) in PostListStore.publications"
+        v-for="(publication, i) in PostListStore.publications"
         :key="`edition_${i}`"
         style="margin: 10px"
       >
         <q-card-section>
           <div class="text-h6 text-weight-light">
-            Edition du {{ get_string_simple_date(edition.date) }}
+            Edition du {{ get_string_simple_date(publication.date) }}
           </div>
           <q-separator />
           <q-list bordered>
             <PostItem
-              v-for="(post, j) in edition.posts"
+              v-for="(post, j) in publication.posts"
               :post="post"
               :key="`post_item_${i}_${j}`"
               :edition_index="i"
@@ -37,7 +37,7 @@
             class="full-width"
             label="Publier sur Linkedin"
             icon="publish"
-            @click="publish(i)"
+            @click="publish(i, PostListStore.publications[i]?.id)"
           />
         </q-card-section>
       </q-card>
@@ -60,10 +60,12 @@ import { usePostListStore } from '@/stores/post-list';
 import { showNotifConfirmation, showNotifError } from '@/components/notification/notification';
 import { useConfirm } from '@/components/dialog/confirm';
 import { onMounted } from 'vue';
+import { post_on_linkedin } from '@/static/services/dbAPI';
+import { Loading } from 'quasar';
+
 const confirm = useConfirm();
 
 const PostListStore = usePostListStore();
-// const edition_list = PostListStore.publications;
 
 onMounted(async () => {
   await load_content();
@@ -105,11 +107,22 @@ const can_be_published = (edition_index: number) => {
   return false;
 };
 
-const publish = async (edition_index: number) => {
-  const it_be_published = can_be_published(edition_index);
-  if (it_be_published) {
+const publish = async (publication_index: number, publication_id: number | undefined) => {
+  const it_be_published = can_be_published(publication_index);
+  if (it_be_published && publication_id) {
     const confirmed = await confirm('Vous voulez vraiment publier ça ?');
-    if (confirmed) showNotifConfirmation('Tout est publié');
+    if (confirmed) {
+      try {
+        Loading.show();
+        await post_on_linkedin(publication_id);
+        showNotifConfirmation('Publication en cours');
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        showNotifError(message);
+      } finally {
+        Loading.hide();
+      }
+    }
   } else {
     showNotifError('Vous devez tout verifier (Valider/Rejeter) avant de publier');
   }

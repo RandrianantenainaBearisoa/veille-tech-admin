@@ -48,6 +48,7 @@ const get_pending_publications = async () => {
       const post_list = await fetch_related_post(Number(pub.id));
       if (post_list) {
         publication_list.push({
+          id: pub.id,
           date: new Date(pub.created_at),
           posts: post_list,
         });
@@ -78,4 +79,15 @@ const verdict_on_post = async (post_id: number, verdict: boolean) => {
   }
 };
 
-export { get_pending_publications, get_visual_signed_url, verdict_on_post };
+const post_on_linkedin = async (publication_id: number) => {
+  const { error } = await supabase.functions.invoke('publish-on-linkedin', {
+    body: { publication_id: String(publication_id) },
+  });
+
+  if (error) {
+    console.error(error);
+    throw new Error('Erreur lors du publication sur linkedin');
+  }
+};
+
+export { get_pending_publications, get_visual_signed_url, verdict_on_post, post_on_linkedin };

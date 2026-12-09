@@ -8,6 +8,7 @@ interface Post {
 }
 
 interface Publication {
+  id: number;
   date: Date; // Publication.created_at
   posts: Post[];
 }
