@@ -3,9 +3,9 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { getToken, onMessage } from 'firebase/messaging';
 import { getWebMessaging } from './firebase';
 import {
-  showNotifInfo,
   showNotifWarning,
   showNotifError,
+  showNotifSimple,
 } from '@/components/notification/notification';
 import { device_register } from './deviceRegister';
 
@@ -40,8 +40,7 @@ export async function initNotifications() {
 
         await PushNotifications.addListener('pushNotificationReceived', (notification) => {
           if (notification.title && notification.body) {
-            const text = `${notification.body}`;
-            showNotifInfo(text);
+            showNotifSimple(notification.title, notification.body);
           }
         });
 
@@ -73,9 +72,8 @@ export async function initNotifications() {
       void device_register(token);
 
       onMessage(messaging, (payload) => {
-        const { body } = payload.notification ?? {};
-        const text = `${body}`;
-        showNotifInfo(text);
+        const { title, body } = payload.notification ?? {};
+        showNotifSimple(title ?? 'Notification', body ?? 'Vous êtes notifié!');
       });
     } catch (err) {
       showNotifError("Erreur durant l'enregistrement de cet appareil.");

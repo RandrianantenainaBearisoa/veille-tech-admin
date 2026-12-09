@@ -37,8 +37,15 @@ function showNotif(notif_type: NotifType, message: string) {
   });
 }
 
-function showNotifSimple(message: string) {
-  showNotif('simple', message);
+function showNotifSimple(title: string, message: string) {
+  Notify.create({
+    color: 'grey',
+    icon: 'notifications',
+    caption: message,
+    message: title,
+    position: 'top',
+    timeout: Math.random() * 5000 + 3000,
+  });
 }
 function showNotifInfo(message: string) {
   showNotif('info', message);
