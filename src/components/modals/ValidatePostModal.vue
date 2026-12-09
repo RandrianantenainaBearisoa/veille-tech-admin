@@ -51,18 +51,18 @@ import { ImageDisplay } from '..';
 const PostValidationModalStore = usePostValidationModalStore();
 const PostListStore = usePostListStore();
 
-const validate_post = () => {
+const validate_post = async () => {
   const post_index = PostValidationModalStore.current_post_index;
   const edition_index = PostValidationModalStore.current_edition_index;
   if (post_index !== null && edition_index !== null) {
-    PostListStore.validate(edition_index, post_index);
+    await PostListStore.validate(edition_index, post_index);
   }
 };
-const reject_post = () => {
+const reject_post = async () => {
   const post_index = PostValidationModalStore.current_post_index;
   const edition_index = PostValidationModalStore.current_edition_index;
   if (post_index !== null && edition_index !== null) {
-    PostListStore.reject(edition_index, post_index);
+    await PostListStore.reject(edition_index, post_index);
   }
 };
 </script>
