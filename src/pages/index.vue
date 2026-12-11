@@ -47,6 +47,12 @@ const linksList: EssentialLinkProps[] = [
     icon: 'bar_chart',
     route: '/stats',
   },
+  {
+    label: 'Instructions',
+    caption: "Maintenance de l'Agent",
+    icon: 'update',
+    route: '/instructions',
+  },
 ];
 
 const leftDrawerOpen = ref(false);

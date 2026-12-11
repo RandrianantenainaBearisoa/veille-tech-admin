@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router';
-import { index, ValidationPage, StatisticsPage, HomePage } from '@/pages';
+import { index, ValidationPage, StatisticsPage, HomePage, InstructionsPage } from '@/pages';
 import { LoginPage } from '@/pages';
 
 const routes: RouteRecordRaw[] = [
@@ -23,6 +23,10 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'stats',
         component: StatisticsPage,
+      },
+      {
+        path: 'instructions',
+        component: InstructionsPage,
       },
     ],
   },
